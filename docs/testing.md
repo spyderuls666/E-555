@@ -1,0 +1,5 @@
+# Testing checkpoint
+
+The user reported the following live FlutterFlow Test Mode outcomes: manual opens, empty input blocked, Jualan/Modal and Tunai/QR selectable, valid manual save returns to home with notification, manual cancel shows no notification; voice save and cancel behave equivalently. Screenshots show notification and normal HomePage. The user also reported completion of final UI checklist (reports, history, settings, guide/tutorial, navigation). These are developer-reported demo UI results, not independent test execution of this archive.
+
+Before integration: compare reconstructed widgets against live editor if exact archival fidelity is required. Retest all screens after importing. Verify onboarding with fresh local storage and reopening with existing storage. Check small/large screens, keyboard, real mobile device accessibility. After functionality integration, test actual persistence, recalculation, historical data, failed save, duplicate taps, permissions, invalid voice input, PDF and offline behavior as applicable.

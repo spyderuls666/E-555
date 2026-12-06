@@ -1,0 +1,13 @@
+# Do not commit local secrets or build artifacts
+.env
+.env.*
+*.jks
+*.keystore
+key.properties
+*.pem
+*.p12
+.dart_tool/
+build/
+.vscode/
+.DS_Store
+Thumbs.db
