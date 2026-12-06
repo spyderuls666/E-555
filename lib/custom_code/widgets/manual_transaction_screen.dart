@@ -1,9 +1,7 @@
 // Automatic FlutterFlow imports
-import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/custom_code/widgets/index.dart'; // Imports other custom widgets
-import '/flutter_flow/custom_functions.dart'; // Imports custom functions
 import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
@@ -49,27 +47,67 @@ class _ManualTransactionScreenState extends State<ManualTransactionScreen> {
     super.dispose();
   }
 
+  // KEMBALI KE HOMEPAGE
+
   void _goHome() {
     GoRouter.of(context).go('/homePage');
   }
 
+  // SIMPAN TRANSAKSI
+
   void _saveTransaction() {
-    if (!(_formKey.currentState?.validate() ?? false)) return;
+    if (!(_formKey.currentState?.validate() ?? false)) {
+      return;
+    }
+
     FocusScope.of(context).unfocus();
-    final transaction = <String, dynamic>{
-      'name': _itemController.text.trim(),
-      'amount': double.parse(_amountController.text.trim()),
+
+    final String itemName = _itemController.text.trim();
+
+    final double amount = double.parse(_amountController.text.trim());
+
+    final Map<String, dynamic> transaction = {
+      'name': itemName,
+      'amount': amount,
       'type': transactionType,
       'payment': paymentMethod,
       'date': DateTime.now().toIso8601String(),
     };
-    // DEMO ONLY: integrate real persistence before signaling success.
+
+    // =========================================
+    // TEMPAT INTEGRASI DATABASE SEBENAR
+    // =========================================
+    //
+    // Mod demo:
+    // Transaction mengandungi maklumat input.
+    // Data sebenar belum disimpan ke database.
+    //
+    // Ahli kumpulan perlu menyambungkan:
+    // 1. Penyimpanan transaksi.
+    // 2. Pengiraan jualan dan modal.
+    // 3. Kemaskini sejarah transaksi.
+    // 4. Kemaskini laporan kewangan.
+    //
+    // Trigger notifikasi hanya boleh dijalankan
+    // selepas penyimpanan sebenar berjaya
+    // apabila database sudah disambungkan.
+    //
+    // =========================================
+
     debugPrint('Demo transaction: $transaction');
+
+    // AKTIFKAN SUCCESS NOTIFICATION
+
     FFAppState().update(() {
       FFAppState().showTransactionSuccess = true;
     });
+
+    // KEMBALI KE HOMEPAGE
+
     _goHome();
   }
+
+  // OPTION BUTTON
 
   Widget _optionButton({
     required String label,
@@ -108,6 +146,8 @@ class _ManualTransactionScreenState extends State<ManualTransactionScreen> {
     );
   }
 
+  // FIELD LABEL
+
   Widget _fieldLabel(String label) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
@@ -121,6 +161,8 @@ class _ManualTransactionScreenState extends State<ManualTransactionScreen> {
       ),
     );
   }
+
+  // INPUT STYLE
 
   InputDecoration _inputStyle(String hint) {
     return InputDecoration(
@@ -148,6 +190,8 @@ class _ManualTransactionScreenState extends State<ManualTransactionScreen> {
       ),
     );
   }
+
+  // ACTION BUTTON
 
   Widget _actionButton({
     required String label,
@@ -182,6 +226,8 @@ class _ManualTransactionScreenState extends State<ManualTransactionScreen> {
     );
   }
 
+  // MAIN INTERFACE
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -199,6 +245,7 @@ class _ManualTransactionScreenState extends State<ManualTransactionScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // HEADER
+
             Row(
               children: [
                 IconButton(
@@ -227,6 +274,7 @@ class _ManualTransactionScreenState extends State<ManualTransactionScreen> {
             const SizedBox(height: 20),
 
             // TRANSACTION FORM
+
             Container(
               width: double.infinity,
               padding: const EdgeInsets.all(18),
@@ -263,6 +311,7 @@ class _ManualTransactionScreenState extends State<ManualTransactionScreen> {
                     const SizedBox(height: 18),
 
                     // JUALAN / MODAL
+
                     Container(
                       decoration: BoxDecoration(
                         color: grey,
@@ -274,17 +323,21 @@ class _ManualTransactionScreenState extends State<ManualTransactionScreen> {
                             label: 'Jualan',
                             selected: transactionType == 'Jualan',
                             selectedColor: green,
-                            onTap: () => setState(() {
-                              transactionType = 'Jualan';
-                            }),
+                            onTap: () {
+                              setState(() {
+                                transactionType = 'Jualan';
+                              });
+                            },
                           ),
                           _optionButton(
                             label: 'Modal',
                             selected: transactionType == 'Modal',
                             selectedColor: orange,
-                            onTap: () => setState(() {
-                              transactionType = 'Modal';
-                            }),
+                            onTap: () {
+                              setState(() {
+                                transactionType = 'Modal';
+                              });
+                            },
                           ),
                         ],
                       ),
@@ -293,6 +346,7 @@ class _ManualTransactionScreenState extends State<ManualTransactionScreen> {
                     const SizedBox(height: 22),
 
                     // NAMA BARANG
+
                     _fieldLabel('Nama Barang'),
 
                     TextFormField(
@@ -307,6 +361,7 @@ class _ManualTransactionScreenState extends State<ManualTransactionScreen> {
                         if (value == null || value.trim().isEmpty) {
                           return 'Sila masukkan nama barang';
                         }
+
                         return null;
                       },
                     ),
@@ -314,6 +369,7 @@ class _ManualTransactionScreenState extends State<ManualTransactionScreen> {
                     const SizedBox(height: 20),
 
                     // JUMLAH RM
+
                     _fieldLabel('Jumlah (RM)'),
 
                     TextFormField(
@@ -346,6 +402,7 @@ class _ManualTransactionScreenState extends State<ManualTransactionScreen> {
                     const SizedBox(height: 22),
 
                     // TUNAI / QR
+
                     Container(
                       decoration: BoxDecoration(
                         color: grey,
@@ -357,17 +414,21 @@ class _ManualTransactionScreenState extends State<ManualTransactionScreen> {
                             label: 'Tunai',
                             selected: paymentMethod == 'Tunai',
                             selectedColor: blue,
-                            onTap: () => setState(() {
-                              paymentMethod = 'Tunai';
-                            }),
+                            onTap: () {
+                              setState(() {
+                                paymentMethod = 'Tunai';
+                              });
+                            },
                           ),
                           _optionButton(
                             label: 'QR',
                             selected: paymentMethod == 'QR',
                             selectedColor: blue,
-                            onTap: () => setState(() {
-                              paymentMethod = 'QR';
-                            }),
+                            onTap: () {
+                              setState(() {
+                                paymentMethod = 'QR';
+                              });
+                            },
                           ),
                         ],
                       ),
@@ -382,6 +443,7 @@ class _ManualTransactionScreenState extends State<ManualTransactionScreen> {
                     const SizedBox(height: 12),
 
                     // BATAL / SIMPAN
+
                     Row(
                       children: [
                         _actionButton(
@@ -409,6 +471,3 @@ class _ManualTransactionScreenState extends State<ManualTransactionScreen> {
     );
   }
 }
-
-// Set your widget name, define your parameter, and then add the
-// boilerplate code using the `</>` button on the right!

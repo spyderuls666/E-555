@@ -1,9 +1,7 @@
 // Automatic FlutterFlow imports
-import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
-import '/custom_code/widgets/index.dart';
-import '/flutter_flow/custom_functions.dart';
+import '/custom_code/widgets/index.dart'; // Imports other custom widgets
 import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
@@ -41,6 +39,7 @@ class _VoiceRecordScreenState extends State<VoiceRecordScreen> {
   final List<Map<String, dynamic>> records = [];
 
   // DATA CONTOH UNTUK MENGUJI UI
+
   final List<Map<String, dynamic>> samples = [
     {
       'speech': 'Jual nasi lemak lima ringgit cash.',
@@ -86,6 +85,7 @@ class _VoiceRecordScreenState extends State<VoiceRecordScreen> {
   }
 
   // SIMULASI PENGECAMAN SUARA
+
   void startDemo() {
     demoTimer?.cancel();
 
@@ -123,35 +123,54 @@ class _VoiceRecordScreenState extends State<VoiceRecordScreen> {
     );
   }
 
+  // HENTIKAN RAKAMAN
+
   void stopListening() {
     demoTimer?.cancel();
-    setState(() => listening = false);
+
+    setState(() {
+      listening = false;
+    });
   }
+
+  // MICROPHONE CONTROL
 
   void toggleMic() {
     if (listening) {
       stopListening();
     } else if (nextRecord < samples.length) {
-      setState(() => listening = true);
+      setState(() {
+        listening = true;
+      });
+
       startDemo();
     }
   }
 
+  // KEMBALI KE HOMEPAGE
+
   void goHome() {
     demoTimer?.cancel();
+
     GoRouter.of(context).go('/homePage');
   }
 
   // EDIT TRANSAKSI
+
   Future<void> editRecord(int index) async {
-    if (listening) stopListening();
+    if (listening) {
+      stopListening();
+    }
 
     final record = records[index];
     final formKey = GlobalKey<FormState>();
 
     String name = record['name'] as String;
+
     String amount = (record['amount'] as double).toStringAsFixed(2);
+
     String type = record['type'] as String;
+
     String payment = record['payment'] as String;
 
     final result = await showDialog<Map<String, dynamic>>(
@@ -166,17 +185,27 @@ class _VoiceRecordScreenState extends State<VoiceRecordScreen> {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
+                    // NAMA BARANG
+
                     TextFormField(
                       initialValue: name,
                       decoration: const InputDecoration(
                         labelText: 'Nama Barang',
                       ),
                       onChanged: (v) => name = v,
-                      validator: (v) => (v ?? '').trim().isEmpty
-                          ? 'Masukkan nama barang'
-                          : null,
+                      validator: (v) {
+                        if ((v ?? '').trim().isEmpty) {
+                          return 'Masukkan nama barang';
+                        }
+
+                        return null;
+                      },
                     ),
+
                     const SizedBox(height: 12),
+
+                    // JUMLAH
+
                     TextFormField(
                       initialValue: amount,
                       keyboardType: const TextInputType.numberWithOptions(
@@ -202,7 +231,11 @@ class _VoiceRecordScreenState extends State<VoiceRecordScreen> {
                         return null;
                       },
                     ),
+
                     const SizedBox(height: 12),
+
+                    // JENIS TRANSAKSI
+
                     DropdownButtonFormField<String>(
                       value: type,
                       decoration: const InputDecoration(
@@ -218,11 +251,17 @@ class _VoiceRecordScreenState extends State<VoiceRecordScreen> {
                           .toList(),
                       onChanged: (v) {
                         if (v != null) {
-                          setLocal(() => type = v);
+                          setLocal(() {
+                            type = v;
+                          });
                         }
                       },
                     ),
+
                     const SizedBox(height: 12),
+
+                    // KAEDAH BAYARAN
+
                     DropdownButtonFormField<String>(
                       value: payment,
                       decoration: const InputDecoration(
@@ -238,7 +277,9 @@ class _VoiceRecordScreenState extends State<VoiceRecordScreen> {
                           .toList(),
                       onChanged: (v) {
                         if (v != null) {
-                          setLocal(() => payment = v);
+                          setLocal(() {
+                            payment = v;
+                          });
                         }
                       },
                     ),
@@ -248,7 +289,9 @@ class _VoiceRecordScreenState extends State<VoiceRecordScreen> {
             ),
             actions: [
               TextButton(
-                onPressed: () => Navigator.of(ctx).pop(),
+                onPressed: () {
+                  Navigator.of(ctx).pop();
+                },
                 child: const Text('BATAL'),
               ),
               TextButton(
@@ -271,37 +314,94 @@ class _VoiceRecordScreenState extends State<VoiceRecordScreen> {
     );
 
     if (mounted && result != null) {
-      setState(() => records[index] = result);
+      setState(() {
+        records[index] = result;
+      });
     }
   }
 
   // SIMPAN TRANSAKSI
+
   void saveRecords() {
-    if (records.isEmpty) return;
-    if (listening) stopListening();
-    final missingName = records.any((r) => (r['name'] as String).trim().isEmpty);
+    if (records.isEmpty) {
+      return;
+    }
+
+    if (listening) {
+      stopListening();
+    }
+
+    // PASTIKAN SEMUA NAMA BARANG LENGKAP
+
+    final missingName = records.any(
+      (r) => (r['name'] as String).trim().isEmpty,
+    );
+
     if (missingName) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-        content: Text('Sila lengkapkan nama barang.'), backgroundColor: Colors.red));
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Sila lengkapkan nama barang.',
+          ),
+          backgroundColor: Colors.red,
+        ),
+      );
+
       return;
     }
-    final invalidAmount = records.any((r) {
-      final amount = r['amount'];
-      return amount is! num || !amount.isFinite || amount <= 0;
-    });
+
+    // PASTIKAN JUMLAH TRANSAKSI SAH
+
+    final invalidAmount = records.any(
+      (r) {
+        final amount = r['amount'];
+
+        return amount is! num || !amount.isFinite || amount <= 0;
+      },
+    );
+
     if (invalidAmount) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-        content: Text('Sila masukkan jumlah yang sah.'), backgroundColor: Colors.red));
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Sila masukkan jumlah yang sah.',
+          ),
+          backgroundColor: Colors.red,
+        ),
+      );
+
       return;
     }
-    // DEMO ONLY: integrate real persistence before signaling success.
+
+    // =====================================
+    // TEMPAT INTEGRASI DATABASE SEBENAR
+    // =====================================
+    //
+    // Mod demo:
+    // Data belum disimpan ke database.
+    //
+    // Ahli kumpulan perlu menyambungkan:
+    // 1. Penyimpanan transaksi.
+    // 2. Pengiraan jualan dan modal.
+    // 3. Kemaskini sejarah dan laporan.
+    //
+    // Trigger di bawah hanya boleh dijalankan
+    // selepas penyimpanan sebenar berjaya
+    // apabila database sudah disambungkan.
+    //
+    // =====================================
+
     FFAppState().update(() {
       FFAppState().showTransactionSuccess = true;
     });
+
+    // KEMBALI KE HOMEPAGE
+
     goHome();
   }
 
   // GELOMBANG SUARA
+
   Widget waveform() {
     final heights = [
       18.0,
@@ -331,6 +431,7 @@ class _VoiceRecordScreenState extends State<VoiceRecordScreen> {
   }
 
   // KAD TRANSAKSI
+
   Widget recordTile(int index) {
     final record = records[index];
 
@@ -349,6 +450,8 @@ class _VoiceRecordScreenState extends State<VoiceRecordScreen> {
       ),
       child: Row(
         children: [
+          // LABEL JUALAN ATAU MODAL
+
           Container(
             padding: const EdgeInsets.symmetric(
               horizontal: 7,
@@ -367,14 +470,20 @@ class _VoiceRecordScreenState extends State<VoiceRecordScreen> {
               ),
             ),
           ),
+
           const SizedBox(width: 8),
+
+          // NAMA BARANG DAN BAYARAN
+
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 if (name.isEmpty)
                   InkWell(
-                    onTap: () => editRecord(index),
+                    onTap: () {
+                      editRecord(index);
+                    },
                     child: Container(
                       padding: const EdgeInsets.symmetric(
                         horizontal: 6,
@@ -413,7 +522,11 @@ class _VoiceRecordScreenState extends State<VoiceRecordScreen> {
               ],
             ),
           ),
+
           const SizedBox(width: 4),
+
+          // JUMLAH TRANSAKSI
+
           Text(
             'RM ${amount.toStringAsFixed(2)}',
             style: const TextStyle(
@@ -422,8 +535,13 @@ class _VoiceRecordScreenState extends State<VoiceRecordScreen> {
               color: Colors.black,
             ),
           ),
+
+          // EDIT BUTTON
+
           IconButton(
-            onPressed: () => editRecord(index),
+            onPressed: () {
+              editRecord(index);
+            },
             tooltip: 'Edit transaksi',
             icon: const Icon(
               Icons.edit_outlined,
@@ -436,6 +554,8 @@ class _VoiceRecordScreenState extends State<VoiceRecordScreen> {
     );
   }
 
+  // MAIN INTERFACE
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -447,6 +567,7 @@ class _VoiceRecordScreenState extends State<VoiceRecordScreen> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             // BAHAGIAN ATAS
+
             Padding(
               padding: const EdgeInsets.fromLTRB(
                 20,
@@ -457,6 +578,8 @@ class _VoiceRecordScreenState extends State<VoiceRecordScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
+                  // BACK BUTTON
+
                   Align(
                     alignment: Alignment.centerLeft,
                     child: IconButton(
@@ -469,6 +592,8 @@ class _VoiceRecordScreenState extends State<VoiceRecordScreen> {
                       ),
                     ),
                   ),
+
+                  // STATUS RAKAMAN
 
                   Text(
                     listening ? 'Mendengar...' : 'Semak Rekod',
@@ -493,10 +618,13 @@ class _VoiceRecordScreenState extends State<VoiceRecordScreen> {
 
                   const SizedBox(height: 24),
 
-                  // MICROPHONE + WAVEFORM
+                  // MICROPHONE DAN WAVEFORM
+
                   Row(
                     children: [
-                      Expanded(child: waveform()),
+                      Expanded(
+                        child: waveform(),
+                      ),
                       const SizedBox(width: 6),
                       GestureDetector(
                         onTap: toggleMic,
@@ -525,13 +653,16 @@ class _VoiceRecordScreenState extends State<VoiceRecordScreen> {
                         ),
                       ),
                       const SizedBox(width: 6),
-                      Expanded(child: waveform()),
+                      Expanded(
+                        child: waveform(),
+                      ),
                     ],
                   ),
 
                   const SizedBox(height: 24),
 
                   // AUTO TRANSCRIPT
+
                   Text(
                     transcript.isEmpty
                         ? 'Menunggu input suara...'
@@ -548,6 +679,7 @@ class _VoiceRecordScreenState extends State<VoiceRecordScreen> {
             ),
 
             // AUTO PAPAR SAHKAN REKOD
+
             if (records.isNotEmpty)
               Container(
                 width: double.infinity,
@@ -580,6 +712,8 @@ class _VoiceRecordScreenState extends State<VoiceRecordScreen> {
 
                     const SizedBox(height: 16),
 
+                    // SENARAI TRANSAKSI
+
                     ...List.generate(
                       records.length,
                       recordTile,
@@ -587,7 +721,8 @@ class _VoiceRecordScreenState extends State<VoiceRecordScreen> {
 
                     const SizedBox(height: 16),
 
-                    // BATAL + SIMPAN
+                    // BUTANG BATAL DAN SIMPAN
+
                     Row(
                       children: [
                         Expanded(
@@ -602,7 +737,9 @@ class _VoiceRecordScreenState extends State<VoiceRecordScreen> {
                                 color: Colors.black,
                               ),
                               shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(30),
+                                borderRadius: BorderRadius.circular(
+                                  30,
+                                ),
                               ),
                             ),
                             child: const Text(
@@ -624,7 +761,9 @@ class _VoiceRecordScreenState extends State<VoiceRecordScreen> {
                               elevation: 0,
                               minimumSize: const Size(0, 48),
                               shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(30),
+                                borderRadius: BorderRadius.circular(
+                                  30,
+                                ),
                               ),
                             ),
                             child: const Text(

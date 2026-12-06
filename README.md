@@ -1,20 +1,37 @@
-# E-555 — FlutterFlow UI manual backup
+﻿# E-555
 
 Voice-Activated Profit and Loss Tracking for Micro-Entrepreneurs in Samarahan.
-KMK3323 HCI group project (UNIMAS). UI checkpoint: 6 December 2026.
 
-This is a partial manual source backup for handover, not a full Flutter export or a standalone runnable app. FlutterFlow remains the source of truth. No generated FlutterFlow framework files, pubspec, platform project, credentials, or database are included.
+## Project Information
+- Course: KMK3323 Human-Computer Interaction
+- University: Universiti Malaysia Sarawak (UNIMAS)
+- Framework: Flutter
+- Language: Dart
+- UI Design: FlutterFlow
 
-## Included and verification status
-- 9 widget source files, plus a reference index.dart export manifest and project documentation.
-- HistoryScreen, ReportScreen and SettingsScreen: copied from previously supplied source.
-- ManualTransactionScreen and VoiceRecordScreen: recovered from supplied source and updated to reproduce the latest demo save trigger and validation.
-- E555HomeScreen and UserGuideScreen: reconstructed from the latest code in the conversation; formatting differs. No byte-for-byte comparison against the live editor was possible.
-- E555NavBar and FinancialCard: supplied widget bodies included, with standard FlutterFlow imports restored. The duplicate FinancialCard class in the supplied text was included only once.
-- The reconstructed files have not been compiled as a package. The live project's UI tests were reported successful by its developer, not independently rerun on this backup.
+## Development Environment
+- Flutter 3.47.8
+- Dart 3.13.7
+- Java 17
+- Gradle 8.14
+- Android SDK 36
+- Android NDK 28.2.13676358
 
-## Restore in FlutterFlow
-See `docs/project_structure.md`, `docs/app_state.md`, `docs/navigation.md`, `docs/integration_guide.md` and `docs/testing.md`. Preserve automatic imports and create the named custom widgets. Do not paste index.dart as a widget; FlutterFlow generates its own export file. Verify routes against the live project.
+## Getting Started
 
-## Scope
-UI/interaction prototype. Actual storage, speech recognition, parsing, calculation and PDF are not implemented. The existing success notification is explicitly labeled demo. Do not deploy as a real financial tracker without integrating and testing actual functionality.
+1. Clone this repository.
+2. Open the project in Visual Studio Code.
+3. Run flutter pub get.
+4. Run flutter devices.
+5. Run flutter run.
+
+## Current Status
+- UI implementation completed.
+- Web and Android debug builds successful.
+- Application functionality under development.
+
+## Collaboration
+- Use individual feature branches.
+- Submit pull requests for integration.
+- Do not push directly to main.
+- Do not commit credentials or local configuration files.
