@@ -63,3 +63,5 @@ local.properties
 .vscode/
 .kotlin/
 Thumbs.db
+
+/ios/Flutter/ephemeral/
