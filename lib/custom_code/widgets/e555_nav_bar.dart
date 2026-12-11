@@ -3,6 +3,7 @@ import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/custom_code/widgets/index.dart'; // Imports other custom widgets
 import 'package:flutter/material.dart' hide RepeatMode;
+import '/data/e555_contrast.dart';
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
@@ -20,14 +21,15 @@ class E555NavBar extends StatelessWidget {
   final double? height;
   final int activeIndex;
 
-  static const Color yellow = Color(0xFFFFE655);
+  static Color get yellow => E555Contrast.background;
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Rebuild when high contrast changes.
     return Container(
       width: width ?? double.infinity,
-      height: height ?? 66,
-      color: Colors.white,
+      height: (height ?? 66) + 30 * (MediaQuery.textScalerOf(context).scale(16) / 16 - 1).clamp(0.0, 4.0).toDouble(),
+      color: E555Contrast.whiteSurface,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -78,7 +80,7 @@ class E555NavBar extends StatelessWidget {
         selected: isActive,
         button: true,
         child: Material(
-          color: isActive ? yellow : Colors.white,
+          color: isActive ? E555Contrast.accent : E555Contrast.whiteSurface,
           child: InkWell(
             onTap: () {
               if (!isActive) {
@@ -96,17 +98,18 @@ class E555NavBar extends StatelessWidget {
                   Icon(
                     icon,
                     size: 26,
-                    color: Colors.black,
+                    color: isActive && E555Contrast.dark ? const Color(0xFF171717) : E555Contrast.text,
                   ),
                   const SizedBox(height: 4),
-                  Text(
+                  Flexible(child: Text(
                     label,
-                    style: const TextStyle(
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
                       fontSize: 14,
-                      fontWeight: FontWeight.w500,
-                      color: Colors.black,
+                      fontWeight: E555Contrast.enabled && isActive ? FontWeight.w800 : FontWeight.w500,
+                      color: isActive && E555Contrast.dark ? const Color(0xFF171717) : E555Contrast.text,
                     ),
-                  ),
+                  )),
                 ],
               ),
             ),
