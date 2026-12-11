@@ -5,6 +5,7 @@ import 'dart:ui';
 import '/custom_code/widgets/index.dart' as custom_widgets;
 import '/index.dart';
 import 'package:flutter/material.dart';
+import '/data/e555_contrast.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
@@ -39,10 +40,14 @@ class _HomePageWidgetState extends State<HomePageWidget> {
 
     // On page load action.
     SchedulerBinding.instance.addPostFrameCallback((_) async {
-      if (!FFAppState().hasSeenOnboarding) {
-        context.goNamed(PanduanPageWidget.routeName);
-      }
+      continueOnboarding();
     });
+  }
+
+  void continueOnboarding() {
+    if (mounted && !FFAppState().hasSeenOnboarding) {
+      context.goNamed(PanduanPageWidget.routeName);
+    }
   }
 
   @override
@@ -54,6 +59,7 @@ class _HomePageWidgetState extends State<HomePageWidget> {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Rebuild when high contrast changes.
     context.watch<FFAppState>();
 
     return GestureDetector(
@@ -63,7 +69,7 @@ class _HomePageWidgetState extends State<HomePageWidget> {
       },
       child: Scaffold(
         key: scaffoldKey,
-        backgroundColor: Color(0xFFFFE655),
+        backgroundColor: E555Contrast.background,
         body: SafeArea(
           top: true,
           child: Column(

@@ -4,6 +4,7 @@ import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:ui';
 import '/custom_code/widgets/index.dart' as custom_widgets;
 import 'package:flutter/material.dart';
+import '/data/e555_contrast.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'sejarah_page_model.dart';
@@ -39,6 +40,7 @@ class _SejarahPageWidgetState extends State<SejarahPageWidget> {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Rebuild when high contrast changes.
     return GestureDetector(
       onTap: () {
         FocusScope.of(context).unfocus();
@@ -46,7 +48,7 @@ class _SejarahPageWidgetState extends State<SejarahPageWidget> {
       },
       child: Scaffold(
         key: scaffoldKey,
-        backgroundColor: Color(0xFFFFE655),
+        backgroundColor: E555Contrast.background,
         body: SafeArea(
           top: true,
           child: Column(

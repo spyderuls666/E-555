@@ -3,11 +3,13 @@ import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/custom_code/widgets/index.dart'; // Imports other custom widgets
 import 'package:flutter/material.dart' hide RepeatMode;
+import '/data/e555_contrast.dart';
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
 import 'dart:async';
 import '/app_state.dart';
+import '/data/e555_preferences.dart';
 import 'package:go_router/go_router.dart';
 
 class E555HomeScreen extends StatefulWidget {
@@ -27,11 +29,11 @@ class E555HomeScreen extends StatefulWidget {
 }
 
 class _E555HomeScreenState extends State<E555HomeScreen> {
-  static const yellow = Color(0xFFFFE655);
+  static Color get yellow => E555Contrast.background;
   static const turquoise = Color(0xFF20DCC0);
   static const blue = Color(0xFF123A98);
-  static const grey = Color(0xFF777777);
-  static const green = Color(0xFF16803A);
+  static Color get grey => E555Contrast.mic;
+  static Color get green => E555Contrast.green;
 
   final LayerLink manualLink = LayerLink();
   final LayerLink voiceLink = LayerLink();
@@ -50,6 +52,7 @@ class _E555HomeScreenState extends State<E555HomeScreen> {
     super.initState();
 
     tutorialStep = widget.startTutorial == true ? 1 : 0;
+    E555Preferences.instance.addListener(_profileChanged);
 
     WidgetsBinding.instance.addPostFrameCallback(
       (_) {
@@ -78,8 +81,11 @@ class _E555HomeScreenState extends State<E555HomeScreen> {
     }
   }
 
+  void _profileChanged() { if (mounted) setState(() {}); }
+
   @override
   void dispose() {
+    E555Preferences.instance.removeListener(_profileChanged);
     notificationTimer?.cancel();
     super.dispose();
   }
@@ -133,7 +139,7 @@ class _E555HomeScreenState extends State<E555HomeScreen> {
       ),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: E555Contrast.whiteSurface,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
           color: green,
@@ -150,13 +156,13 @@ class _E555HomeScreenState extends State<E555HomeScreen> {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Icon(
+           Icon(
             Icons.check_circle,
             color: green,
             size: 28,
           ),
           const SizedBox(width: 10),
-          const Expanded(
+           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -170,11 +176,11 @@ class _E555HomeScreenState extends State<E555HomeScreen> {
                 ),
                 SizedBox(height: 4),
                 Text(
-                  'Mod demo: data sebenar belum '
-                  'disimpan.',
+                  'Rekod boleh disemak atau diedit '
+                  'di Sejarah.',
                   style: TextStyle(
                     fontSize: 12,
-                    color: Colors.black87,
+                    color: E555Contrast.secondaryText,
                     height: 1.3,
                   ),
                 ),
@@ -189,10 +195,10 @@ class _E555HomeScreenState extends State<E555HomeScreen> {
               minWidth: 32,
               minHeight: 32,
             ),
-            icon: const Icon(
+            icon:  Icon(
               Icons.close,
               size: 20,
-              color: Colors.black54,
+              color: E555Contrast.muted,
             ),
           ),
         ],
@@ -322,16 +328,16 @@ class _E555HomeScreenState extends State<E555HomeScreen> {
         active: tutorialStep == 1,
         child: SizedBox(
           width: double.infinity,
-          height: 58,
+          height: 58 + 36 * (MediaQuery.textScalerOf(context).scale(16) / 16 - 1).clamp(0.0, 4.0).toDouble(),
           child: OutlinedButton(
             onPressed: () {
               navigate('/rekodManualPage');
             },
             style: OutlinedButton.styleFrom(
-              backgroundColor: Colors.white,
-              foregroundColor: Colors.black,
-              side: const BorderSide(
-                color: Colors.black,
+              backgroundColor: E555Contrast.whiteSurface,
+              foregroundColor: E555Contrast.text,
+              side: BorderSide(
+                color: E555Contrast.text,
                 width: 1.5,
               ),
               shape: RoundedRectangleBorder(
@@ -396,12 +402,12 @@ class _E555HomeScreenState extends State<E555HomeScreen> {
           ),
         ),
         const SizedBox(height: 10),
-        const Text(
+        Text(
           'Rekod Suara',
           style: TextStyle(
             fontSize: 24,
             fontWeight: FontWeight.bold,
-            color: Colors.black,
+            color: E555Contrast.text,
           ),
         ),
       ],
@@ -419,12 +425,12 @@ class _E555HomeScreenState extends State<E555HomeScreen> {
         child: InkWell(
           borderRadius: BorderRadius.circular(12),
           onTap: openGuide,
-          child: const SizedBox(
+          child:  SizedBox(
             width: 62,
             height: 55,
             child: Icon(
               Icons.contact_support_outlined,
-              color: yellow,
+              color: E555Contrast.accent,
               size: 36,
             ),
           ),
@@ -648,13 +654,15 @@ class _E555HomeScreenState extends State<E555HomeScreen> {
         Expanded(
           child: LayoutBuilder(
             builder: (context, constraints) {
-              final double contentHeight =
-                  constraints.maxHeight < 590 ? 590 : constraints.maxHeight;
+              final textScale = MediaQuery.textScalerOf(context).scale(16) / 16;
+              final cardExtra = (E555Preferences.instance.textToSpeech ? 58.0 : 0.0);
+              final minHeight = 590.0 + cardExtra + 180.0 * (textScale - 1).clamp(0.0, 4.0).toDouble();
+              final double contentHeight = constraints.maxHeight < minHeight ? minHeight : constraints.maxHeight;
 
               return SingleChildScrollView(
-                child: SizedBox(
-                  height: contentHeight,
-                  child: Padding(
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(minHeight: constraints.maxHeight),
+                  child: IntrinsicHeight(child: Padding(
                     padding: const EdgeInsets.fromLTRB(
                       20,
                       16,
@@ -664,25 +672,25 @@ class _E555HomeScreenState extends State<E555HomeScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        const Text(
-                          'Hai, Pak Razak!',
+                        Text(
+                          E555Preferences.instance.greeting,
                           style: TextStyle(
                             fontSize: 28,
                             fontWeight: FontWeight.bold,
-                            color: Colors.black,
+                            color: E555Contrast.text,
                           ),
                         ),
                         Text(
                           currentDate(),
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 15,
-                            color: Colors.black,
+                            color: E555Contrast.text,
                           ),
                         ),
                         const SizedBox(height: 12),
                         FinancialCard(
                           width: double.infinity,
-                          height: contentHeight < 650 ? 190 : 230,
+                          height: (contentHeight < 650 + cardExtra ? 190.0 : 230.0) + cardExtra + 120 * (textScale - 1).clamp(0.0, 4.0).toDouble(),
                         ),
                         const SizedBox(height: 26),
                         manualButton(),
@@ -694,7 +702,7 @@ class _E555HomeScreenState extends State<E555HomeScreen> {
                         helpButton(),
                       ],
                     ),
-                  ),
+                  )),
                 ),
               );
             },
@@ -714,6 +722,7 @@ class _E555HomeScreenState extends State<E555HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Rebuild when high contrast changes.
     return Container(
       width: widget.width ?? double.infinity,
       height: widget.height,

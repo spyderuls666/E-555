@@ -3,6 +3,7 @@ import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/custom_code/widgets/index.dart'; // Imports other custom widgets
 import 'package:flutter/material.dart' hide RepeatMode;
+import '/data/e555_contrast.dart';
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
@@ -19,10 +20,10 @@ class UserGuideScreen extends StatelessWidget {
   final double? width;
   final double? height;
 
-  static const yellow = Color(0xFFFFE655);
-  static const teal = Color(0xFF168575);
-  static const lightTeal = Color(0xFFC5E9DF);
-  static const cardColor = Color(0xFFF5F5F5);
+  static Color get yellow => E555Contrast.background;
+  static Color get teal => E555Contrast.resolve(const Color(0xFF168575), const Color(0xFF00574C), const Color(0xFF99F6E4));
+  static Color get lightTeal => E555Contrast.dark ? const Color(0xFF164E45) : const Color(0xFFC5E9DF);
+  static Color get cardColor => E555Contrast.surface;
 
   // SIMPAN STATUS ONBOARDING
   void markOnboardingSeen() {
@@ -59,6 +60,7 @@ class UserGuideScreen extends StatelessWidget {
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: cardColor,
+        border: E555Contrast.cardBorder,
         borderRadius: BorderRadius.circular(9),
         boxShadow: const [
           BoxShadow(
@@ -90,19 +92,19 @@ class UserGuideScreen extends StatelessWidget {
               children: [
                 Text(
                   title,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 17,
                     fontWeight: FontWeight.bold,
-                    color: Colors.black,
+                    color: E555Contrast.text,
                   ),
                 ),
                 const SizedBox(height: 3),
                 Text(
                   description,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 13,
                     height: 1.25,
-                    color: Colors.black87,
+                    color: E555Contrast.secondaryText,
                   ),
                 ),
               ],
@@ -115,6 +117,7 @@ class UserGuideScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context); // Rebuild when high contrast changes.
     return Container(
       width: width ?? double.infinity,
       height: height,
@@ -133,21 +136,21 @@ class UserGuideScreen extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Text(
+                Text(
                   'E-555',
                   style: TextStyle(
                     fontSize: 21,
                     fontWeight: FontWeight.bold,
-                    color: Colors.black,
+                    color: E555Contrast.text,
                   ),
                 ),
                 TextButton(
                   onPressed: () => skipGuide(context),
-                  child: const Text(
+                  child:  Text(
                     'Langkau',
                     style: TextStyle(
                       fontSize: 14,
-                      color: Colors.black54,
+                      color: E555Contrast.muted,
                     ),
                   ),
                 ),
@@ -157,35 +160,35 @@ class UserGuideScreen extends StatelessWidget {
             const SizedBox(height: 12),
 
             // WELCOME ICON
-            const Icon(
+            Icon(
               Icons.menu_book,
               size: 48,
-              color: Colors.black,
+              color: E555Contrast.text,
             ),
 
             const SizedBox(height: 14),
 
             // WELCOME TITLE
-            const Text(
+            Text(
               'Selamat Datang E-555!',
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 26,
                 fontWeight: FontWeight.bold,
-                color: Colors.black,
+                color: E555Contrast.text,
               ),
             ),
 
             const SizedBox(height: 8),
 
-            const Text(
+            Text(
               'Urus jualan dan perbelanjaan harian '
               'anda dengan mudah.',
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 14,
                 height: 1.3,
-                color: Colors.black,
+                color: E555Contrast.text,
               ),
             ),
 
@@ -196,7 +199,7 @@ class UserGuideScreen extends StatelessWidget {
               icon: Icons.mic,
               title: 'Rekod Suara',
               description: 'Sebut transaksi anda untuk merekod '
-                  'jualan dan modal dengan mudah.',
+                  'jualan dan modal. Contoh: Jual nasi lemak tiga bungkus sembilan ringgit tunai. Semak nama, kuantiti, jumlah dan bayaran sebelum SIMPAN. Jika tersalah, tekan Edit.',
             ),
 
             // REKOD MANUAL
@@ -231,6 +234,11 @@ class UserGuideScreen extends StatelessWidget {
                   'keselesaan anda.',
             ),
 
+            featureCard(icon: Icons.person_outline, title: 'Profil Pengguna', description: 'Nama panggilan adalah pilihan. Tambah, tukar atau padam nama di Tetapan > Profil Pengguna tanpa mengubah rekod kewangan. Jika tiada nama, halaman Utama memaparkan Selamat Datang!'),
+            featureCard(icon: Icons.notifications_active_outlined, title: 'Peringatan Tutup Kedai', description: 'Pilih masa harian dan benarkan notifikasi serta peringatan tepat masa dalam Android. Jika tidak dibenarkan, peringatan biasa mungkin lewat.'),
+            featureCard(icon: Icons.save_outlined, title: 'Simpan Draf Automatik', description: 'Aktifkan di Tetapan untuk pulihkan borang manual dan draf suara yang sudah diproses. Draf tidak dikira sebagai jualan atau modal sehingga disahkan.'),
+            featureCard(icon: Icons.folder_open, title: 'Sandaran & Pemulihan', description: 'Eksport JSON untuk sandaran rekod. Pemulihan menggantikan rekod semasa, bukan menggabungkan. Simpan sandaran di tempat selamat.'),
+            featureCard(icon: Icons.picture_as_pdf, title: 'Export PDF', description: 'Pilih laporan Harian, Mingguan atau Bulanan dan tekan muat turun PDF. Semua fungsi rekod utama boleh digunakan tanpa internet.'),
             const SizedBox(height: 8),
 
             // MULA SEKARANG
@@ -240,7 +248,7 @@ class UserGuideScreen extends StatelessWidget {
               child: ElevatedButton(
                 onPressed: () => startGuide(context),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: teal,
+                  backgroundColor: E555Contrast.dark ? const Color(0xFF115E59) : teal,
                   foregroundColor: Colors.white,
                   elevation: 0,
                   shape: RoundedRectangleBorder(

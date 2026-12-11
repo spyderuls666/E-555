@@ -1,0 +1,27 @@
+E-555 V9 FINAL — OPTIONAL PROFILE — ALL-IN-ONE PATCH
+Baseline: V9B installed, or V9A / V9B.1 on V8F.2. Keep your original offline model assets, pubspec and database. Do NOT uninstall, clear data or replace entire project. Stop flutter run (q); back up source and export existing data if possible. Extract ZIP into E-555 project root and replace matching files. No separate V9B.1 installation required. Run:
+  dart run tool/e555_v8f2_self_test.dart
+  flutter test test/e555_v9a_theme_test.dart
+  dart run tool/e555_v9_complete_backup_test.dart
+  flutter test test/e555_v9_profile_test.dart
+  flutter run -d emulator-5554
+Expected: 41 voice checks, 4 theme tests, 8 backup checks, 9 profile tests. Not executed here (no Flutter/Dart SDK). Kotlin reminder time tests 8/8 passed; Android build and delivery not tested. FilePicker 13.6.1 API verified; no new package needed.
+
+Features:
+- All three themes, existing default payment for manual transactions and wakelock setting preserved.
+- Exact alarm when Android special permission allowed; otherwise ordinary fallback. Open Settings > BENARKAN PERINGATAN TEPAT MASA, grant access, return and check Tepat masa. Repeating wall clock daily; actual delivery subject to Android, device off/force-stop/permission limits. Log: adb -s emulator-5554 logcat -d -s E555Reminder:I . Verify mode=exact, fired, lateMs, posted=true.
+- Simpan Draf Automatik: default OFF, manual fields and completed voice-model drafts are stored locally (not partial audio/live drafts). Reopen record screen to recover. Recovered voice rows require Edit and explicit confirmation. Save commits transaction(s) and clears matching draft atomically. Cancel offers keep/discard; turning off clears both. No automatic financial transaction save.
+- SQLite existing e555.db and transactions schema/version 2 retained. On open creates additive pending_drafts table only. Restore and delete clear drafts; transaction changes happen only following explicit confirmation.
+- Sandarkan Rekod: JSON (not encrypted) contains financial transactions only, not settings or drafts. Choose local storage when offline. Keep it private. Pulihkan Rekod validates all rows, max 20 MB / 100000 rows, and REPLACES all current records, not merge. Backup of current transactions mandatory before replacement or deletion. Cancel file picker or invalid file = no replacement. Restore atomic. Do not test destructive delete on the main database; use separate emulator or verified backup.
+- PDF remains light; smaller padding and redundant final profit removed (profit retained in summary). Large reports may still span pages. Validate output.
+- E-555 app name, new provisional yellow/black ledger icon in five densities and monochrome notification icon. Original official logo was not available in the source; use official asset later if supplied. User guide expanded; interface language Malay remains fixed.
+
+Acceptance test (single session): check baseline 12 transactions / daily RM38 sales RM14 costs RM24 profit; choose QR default then open manual form and verify selected QR; keep awake ON/OFF vs Android screen timeout; test draft manual and finalized voice with save/reopen and discard without changing balances; verify one saved transaction only after confirmation; backup JSON and restore with backup protection on test data; test invalid JSON and cancel delete; test PDF, user guide, three themes and restart; exact reminder offline and next day/reboot; physical Android testing. Do not overwrite original records without verified export. No guaranteed exact-second delivery.
+
+USER PROFILE — SETTINGS ONLY (included, no separate patch needed):
+- No profile setup or name prompt at startup. With no saved name, home displays Selamat Datang!, settings header Tetapan / E-555, and PDF omits the name line. Original onboarding/tutorial still runs for first-time users only. Existing completed onboarding is not reset.
+- Tetapan > Profil Pengguna > Nama Panggilan (Pilihan) opens the editor. Save a name to personalize the greeting and settings header. Clear the input and save, or press PADAM NAMA, to return to generic display. Cancel leaves existing name intact. A previously stored name (including a name saved by older builds) is preserved until the user removes it.
+- Maximum 40 Unicode code points; whitespace normalized. Name is local in SharedPreferences, no login or changes to transaction schema for the profile. PDF only includes names supported by its existing built-in font. Notifications remain generic. JSON backup does not include profile/settings.
+- Test: start from V9B (or earlier V9 Complete patch), confirm no profile prompt, set name in Tetapan, return home, restart, edit name, verify PDF, remove name and restart. Check name omission in PDF and original transactions. Do not clear app data to test this.
+- This ZIP supersedes all earlier V9 patches; 34 files. No new Flutter dependencies. Source differences from the previous profile ZIP are limited to profile-related UI/preferences, onboarding route, tests and README. No Flutter/Dart SDK here; build/runtime and all 9 profile tests remain to be run on your machine.
+- Before building APK: run all automated tests, verify non-destructive acceptance tests, and test backup/restore/delete on a separate test device or emulator with verified backup. Then flutter build apk --release; APK normally at build/app/outputs/flutter-apk/app-release.apk. Verify FT14 on physical Android, including airplane mode, exact alarm, recording, reports and data persistence.
